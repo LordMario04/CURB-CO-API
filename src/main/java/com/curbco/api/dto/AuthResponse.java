@@ -8,5 +8,7 @@ import lombok.Getter;
 public class AuthResponse {
 
     private String token;
-
+    private String firstName;
+    private String lastName;
+    private String email;
 }

@@ -41,8 +41,12 @@ public class AuthService {
         // Temporalmente retornamos un token vacío.
         // Cuando implementemos JwtService lo reemplazaremos.
         String jwt = jwtService.generateToken(user);
-        return new AuthResponse(jwt);
-
+        return new AuthResponse(
+                jwt,
+                user.getFirstName(),
+                user.getLastName(),
+                user.getEmail()
+        );
         // Más adelante será:
         // String jwt = jwtService.generateToken(user);
         // return new AuthResponse(jwt);
@@ -57,6 +61,10 @@ public class AuthService {
         }
 
         String jwt = jwtService.generateToken(user);
-        return new AuthResponse(jwt);
-    }
+        return new AuthResponse(
+                jwt,
+                user.getFirstName(),
+                user.getLastName(),
+                user.getEmail()
+        );    }
 }
