@@ -1,3 +1,4 @@
+
 package com.curbco.api.controller;
 
 import com.curbco.api.dto.CheckoutRequest;
@@ -9,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+
 import java.util.List;
 
 @RestController
@@ -19,29 +21,38 @@ public class OrderController {
     private final OrderService orderService;
 
     @PostMapping
-    public OrderResponse create(@AuthenticationPrincipal User user,
-                                @RequestBody CheckoutRequest request) {
+    public OrderResponse create(
+            @AuthenticationPrincipal User user,
+            @RequestBody CheckoutRequest request
+    ) {
         requireUser(user);
-        return OrderResponse.from(orderService.createOrder(user, request));
+        return OrderResponse.from(
+                orderService.createOrder(user, request)
+        );
     }
 
     @GetMapping("/{reference}")
-    public OrderResponse get(@AuthenticationPrincipal User user,
-                             @PathVariable String reference) {
+    public OrderResponse get(
+            @AuthenticationPrincipal User user,
+            @PathVariable String reference
+    ) {
         requireUser(user);
-        return OrderResponse.from(orderService.getForUser(reference, user));
+        return orderService.getForUserResponse(reference, user);
     }
 
     @GetMapping
     public List<OrderResponse> getAll(
-            @AuthenticationPrincipal User user) {
+            @AuthenticationPrincipal User user
+    ) {
         requireUser(user);
         return orderService.getAllForUser(user);
     }
 
     private void requireUser(User user) {
         if (user == null) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED
+            );
         }
     }
 }

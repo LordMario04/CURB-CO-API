@@ -22,6 +22,7 @@ public class OrderItem {
 
     private Long productId;
     private String title;
+    private String image;
     private Long unitPriceCents;
     private int quantity;
 }
